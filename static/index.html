@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Practice - СКУАД</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Nginx Practice Project</h1>
+            <p>Демонстрация работы nginx: статические файлы, reverse proxy и балансировка нагрузки</p>
+        </header>
+
+        <main>
+            <section class="static-demo">
+                <h2>📁 Статические файлы</h2>
+                <p>Эта страница обслуживается nginx как статический контент.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Gzip сжатие</h3>
+                        <p>Включено для оптимизации</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Кэширование</h3>
+                        <p>Настроено для статических ресурсов</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>MIME типы</h3>
+                        <p>Корректная обработка файлов</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="api-demo">
+                <h2>🔄 Reverse Proxy Demo</h2>
+                <p>Демонстрация проксирования API запросов:</p>
+                
+                <div class="api-controls">
+                    <button onclick="testAPI()" class="btn-primary">Тест API</button>
+                    <button onclick="testLoad()" class="btn-secondary">Тест балансировки (10 запросов)</button>
+                    <button onclick="clearResults()" class="btn-tertiary">Очистить</button>
+                </div>
+
+                <div class="results-container">
+                    <div class="results-header">
+                        <h3>📊 Результаты запросов:</h3>
+                    </div>
+                    <div id="results" class="results-list"></div>
+                </div>
+            </section>
+
+            <section class="config-info">
+                <h2>⚙️ Конфигурация nginx</h2>
+                <div class="config-grid">
+                    <div class="config-item">
+                        <h4>Статические файлы</h4>
+                        <code>location / { try_files $uri $uri/ /static/index.html; }</code>
+                    </div>
+                    <div class="config-item">
+                        <h4>API проксирование</h4>
+                        <code>location /api/ { proxy_pass http://backend_servers; }</code>
+                    </div>
+                    <div class="config-item">
+                        <h4>Балансировка</h4>
+                        <code>upstream backend_servers { server backend1:8000; ... }</code>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 СКУАД - Nginx Practice Project</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
